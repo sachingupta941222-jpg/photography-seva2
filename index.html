@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101318"><meta name="description" content="Photography Seva — work, community and camera rentals for photographers.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css"><title>Photography Seva</title>
+</head>
+<body>
+  <div id="authView" class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-mark">PS</div><p class="eyebrow">PHOTOGRAPHERS COMMUNITY</p>
+      <h1>Good work.<br><span>Good people.</span></h1>
+      <p class="muted">Find photography work, connect with your community and rent the gear you need.</p>
+      <div class="auth-perks"><span>✦ Find local gigs</span><span>✦ Meet photographers</span><span>✦ Rent camera gear</span></div>
+    </section>
+    <section class="auth-card">
+      <div class="tabs"><button class="tab active" data-auth="login">Log in</button><button class="tab" data-auth="signup">Join Photography Seva</button></div>
+      <form id="authForm">
+        <div id="signupFields" class="hidden">
+          <label>Full name<input id="fullName" autocomplete="name" placeholder="Your name" /></label>
+          <label>City<input id="city" placeholder="e.g. Kashipur" /></label>
+          <label>Contact number<input id="phone" type="tel" autocomplete="tel" placeholder="+91..." /></label>
+          <label>Gear you own<input id="gear" placeholder="Camera, lenses, lights, drone..." /></label>
+          <label>Specialization<select id="specialization"><option>Wedding</option><option>Events</option><option>Portrait</option><option>Videography</option><option>Commercial</option><option>All-rounder</option></select></label>
+        </div>
+        <label>Email<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <button class="btn primary full" id="authSubmit">Log in</button>
+      </form>
+      <p id="authMessage" class="message"></p>
+      <p class="tiny muted">For photographers, videographers and camera operators. By joining, you agree to use the community respectfully.</p>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark small">PS</span><span>Photography<br><b>Seva</b></span></a>
+      <nav id="sideNav">
+        <button class="nav-link active" data-page="home">⌂ <span>Home</span></button>
+        <button class="nav-link" data-page="jobs">▣ <span>Find work</span></button>
+        <button class="nav-link" data-page="post">＋ <span>Post a job</span></button>
+        <button class="nav-link" data-page="rentals">▧ <span>Camera rental</span></button>
+        <button class="nav-link" data-page="messages">◌ <span>Messages</span></button>
+        <button class="nav-link" data-page="profile">◎ <span>My profile</span></button>
+      </nav>
+      <div class="side-bottom"><div class="online-dot"></div><span>Photographers community</span><button id="logoutBtn" class="logout">Log out ↗</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">YOUR CREATIVE NETWORK</p><h2 id="pageTitle">Welcome back</h2></div><div class="top-user"><div class="avatar" id="topAvatar">P</div><span id="topName">Photographer</span></div></header>
+      <section id="page-home" class="page">
+        <div class="hero"><div><p class="eyebrow light">MAKE EVERY CONNECTION COUNT</p><h1>Your next<br>great gig starts here.</h1><p>Discover local opportunities, collaborate with creators and keep your gear moving.</p><button class="btn light-btn" data-go="jobs">Explore opportunities ↗</button></div><div class="hero-camera">📷</div></div>
+        <div class="section-head"><div><p class="eyebrow">COMMUNITY BOARD</p><h3>Fresh opportunities</h3></div><button class="text-btn" data-go="jobs">View all ↗</button></div>
+        <div id="homeJobs" class="job-grid"><div class="empty">Loading opportunities…</div></div>
+        <div class="section-head"><div><p class="eyebrow">GEAR EXCHANGE</p><h3>Available for rent</h3></div><button class="text-btn" data-go="rentals">Explore gear ↗</button></div>
+        <div id="homeRentals" class="rental-grid"></div>
+      </section>
+
+      <section id="page-jobs" class="page hidden"><div class="section-head"><div><p class="eyebrow">FIND YOUR NEXT GIG</p><h3>Photography jobs</h3></div></div><div class="toolbar"><input id="jobSearch" placeholder="Search by city or requirement…"><select id="jobType"><option value="">All categories</option><option>Wedding</option><option>Events</option><option>Portrait</option><option>Videography</option><option>Commercial</option></select></div><div id="jobsList" class="job-grid"></div></section>
+
+      <section id="page-post" class="page hidden"><div class="section-head"><div><p class="eyebrow">CALLING ALL CREATORS</p><h3>Post a job requirement</h3><p class="muted">Tell the community who you need. Applicants can contact you after you accept them.</p></div></div><form id="jobForm" class="form-card"><div class="form-grid">
+        <label>Job title<input name="title" required placeholder="e.g. Wedding candid photographer"></label><label>City<input name="city" required placeholder="Event city"></label>
+        <label>Event date<input name="event_date" type="date" required></label><label>Category<select name="category"><option>Wedding</option><option>Events</option><option>Portrait</option><option>Videography</option><option>Commercial</option></select></label>
+        <label>Budget (₹)<input name="budget" type="number" min="0" placeholder="e.g. 3000"></label><label>Duration<input name="duration" placeholder="e.g. 8 hours"></label>
+        <label class="wide">What do you need?<textarea name="description" rows="4" required placeholder="Share the date, timings, skills and other details…"></textarea></label>
+      </div><button class="btn primary">Publish job</button><p class="message" id="jobMessage"></p></form></section>
+
+      <section id="page-rentals" class="page hidden"><div class="section-head"><div><p class="eyebrow">SHARE THE RIGHT TOOLS</p><h3>Camera & gear rental</h3><p class="muted">List your equipment or find gear for your next shoot.</p></div><button class="btn primary" id="toggleRentalForm">＋ List your gear</button></div>
+        <form id="rentalForm" class="form-card hidden"><div class="form-grid"><label>Equipment name<input name="title" required placeholder="Sony A7 III body"></label><label>City<input name="city" required></label><label>Price per day (₹)<input name="price_per_day" type="number" min="1" required></label><label>Condition / details<input name="details" placeholder="Good condition, 2 batteries…"></label><label class="wide">Photo URL (optional)<input name="image_url" type="url" placeholder="https://…"></label></div><button class="btn primary">Publish listing</button><p class="message" id="rentalMessage"></p></form>
+        <div id="rentalsList" class="rental-grid"></div></section>
+
+      <section id="page-messages" class="page hidden"><div class="section-head"><div><p class="eyebrow">STAY CONNECTED</p><h3>Your conversations</h3><p class="muted">Open a conversation from a job or rental listing to start chatting.</p></div></div><div class="chat-layout"><div id="chatContacts" class="chat-contacts"><div class="empty">Your conversations will appear here.</div></div><div class="chat-window"><div id="chatHeader" class="chat-header">Select a conversation</div><div id="chatMessages" class="chat-messages"><div class="empty">Choose a photographer to view messages.</div></div><form id="chatForm" class="chat-compose"><input id="chatInput" placeholder="Write a message…" disabled><button class="btn primary" disabled>Send</button></form></div></div></section>
+
+      <section id="page-profile" class="page hidden"><div class="section-head"><div><p class="eyebrow">YOUR CREATOR CARD</p><h3>My profile</h3></div></div><form id="profileForm" class="form-card"><div class="form-grid"><label>Full name<input name="full_name" required></label><label>City<input name="city"></label><label>Contact number<input name="phone"></label><label>Specialization<select name="specialization"><option>Wedding</option><option>Events</option><option>Portrait</option><option>Videography</option><option>Commercial</option><option>All-rounder</option></select></label><label class="wide">Gear you own<textarea name="gear" rows="3"></textarea></label></div><p class="tiny muted">Your phone number is shown to other members only after a job application is accepted or a rental conversation is started.</p><button class="btn primary">Save profile</button><p id="profileMessage" class="message"></p></form></section>
+      <footer>Photography Seva <span>Built for the people behind the camera.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body></html>
